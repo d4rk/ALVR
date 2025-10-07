@@ -113,10 +113,10 @@ Requires *libcuda*.
 
 ```sh
 # H264
-ffmpeg -f lavfi -i testsrc -t 30 -vf 'format=nv12,hwupload' -c:v h264_nvenc nvenc-h264.mp4
+ffmpeg -y -hwaccel cuda -f lavfi -i testsrc -t 30 -vf 'format=nv12,hwupload' -c:v h264_nvenc nvenc-h264.mp4
 
 # HEVC
-ffmpeg -f lavfi -i testsrc -t 30 -vf 'format=nv12,hwupload' -c:v hevc_nvenc nvenc-hevc.mp4
+ffmpeg -y -hwaccel cuda -f lavfi -i testsrc -t 30 -vf 'format=nv12,hwupload' -c:v hevc_nvenc nvenc-hevc.mp4
 ```
 
 ### Software (any GPUs)
